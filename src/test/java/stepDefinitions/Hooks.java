@@ -1,9 +1,11 @@
 package stepDefinitions;
 
+import com.practo.utils.ConfigReader;
 import com.practo.utils.DriverFactory;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
+import io.cucumber.java.en.Given;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.OutputType;
@@ -20,6 +22,11 @@ public class Hooks {
 
         // Starts up your chrome instance globally for this scenario
         DriverFactory.createDriver("chrome", false);
+    }
+    @Given("The user is on the Home Page")
+    public void practoHomePage(){
+        String url = ConfigReader.getProperty("baseUrl");
+        DriverFactory.getDriver().get(url);
     }
 
     @After

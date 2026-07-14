@@ -16,13 +16,6 @@ public class HospitalFinderTest {
     private static final Logger logger = LogManager.getLogger(HospitalFinderTest.class);
     private HomePage homePage;
 
-    @Given("The user is on the Home Page")
-    public void practoHomePage() {
-        String url = ConfigReader.getProperty("baseUrl");
-        logger.info("BDD Step: Navigating to Practo URL: " + url);
-        DriverFactory.getDriver().get(url);
-        homePage = new HomePage();
-    }
 
     @Then("the page title should contain \"Practo\"")
     public void verifyPageTitle() {
@@ -33,6 +26,9 @@ public class HospitalFinderTest {
     @When("The user enters Bangalore and searches for hospitals")
     public void searchForHospitalsInCity() {
         logger.info("BDD Step: Initiating City and Hospital Keywords Search Flow");
+        if(homePage == null) {
+            homePage = new HomePage();
+        }
         homePage.searchCity("Bangalore");
         homePage.searchHospital("Hospital");
     }

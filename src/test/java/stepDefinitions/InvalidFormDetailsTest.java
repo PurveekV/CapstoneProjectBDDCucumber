@@ -23,17 +23,13 @@ public class InvalidFormDetailsTest {
     private HomePage homePage;
     private CorporateFormPage formPage;
 
-    @Given("The user is on the Home Page")
-    public void theUserIsOnTheHomePage() {
-        String url = ConfigReader.getProperty("baseUrl");
-        logger.info("BDD Step: Navigating to Practo URL: " + url);
-        DriverFactory.getDriver().get(url);
-        homePage = new HomePage();
-    }
 
     @When("The user navigates to the Corporate Form Page")
     public void theUserIsOnTheFormPage() {
         logger.info("BDD Step: Navigating to Corporate Wellness Page");
+        if(homePage == null){
+            homePage = new HomePage();
+        }
         homePage.goToCoporatePage();
         formPage = new CorporateFormPage(); // Initialize the form page object
     }

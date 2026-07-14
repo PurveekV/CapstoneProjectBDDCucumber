@@ -16,11 +16,6 @@ public class DiagnosticPageTest {
     private static final Logger logger = LogManager.getLogger(DiagnosticPageTest.class);
 
 
-     @Given("The user is on the Home Page")
-    public void practoHomePage(){
-         String url = ConfigReader.getProperty("baseUrl");
-         DriverFactory.getDriver().get(url);
-     }
 
      @When("The user navigates to the Diagnostic Page")
     public void navigateToLabTests(){

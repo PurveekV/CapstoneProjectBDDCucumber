@@ -119,13 +119,6 @@
         <version>2.20.0</version>
     </dependency>
 
-    <!-- Generates Extent Reports directly from Cucumber test execution -->
-    <dependency>
-        <groupId>tech.grasshopper</groupId>
-        <artifactId>extentreports-cucumber7-adapter</artifactId>
-        <version>1.14.0</version>
-    </dependency>
-
 
     <!-- Library for testing REST APIs using a fluent syntax -->
     <dependency>
